@@ -1,0 +1,33 @@
+definitions:
+  internal_server.createNumberRequest:
+    properties:
+      number:
+        type: integer
+    type: object
+info:
+  contact: {}
+paths:
+  /api/v1/numbers:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: request
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/internal_server.createNumberRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: response
+          schema:
+            items:
+              type: integer
+            type: array
+      summary: Create Number
+      tags:
+      - number
+swagger: "2.0"

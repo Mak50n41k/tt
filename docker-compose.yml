@@ -1,0 +1,36 @@
+version: '3'
+
+networks:
+    driver:
+
+services:
+    golang:
+        build: 
+            context: .
+            dockerfile: Dockerfile
+        restart: always
+        ports:
+        - '8080:8080'
+        networks:
+          - driver
+        env_file:
+            - .env
+        depends_on:
+            db:
+                condition: service_healthy
+
+    db:
+        image: postgis/postgis:latest
+        environment:
+            - POSTGRES_USER=${POSTGRES_USER}
+            - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+            - POSTGRES_DB=${POSTGRES_DB}
+        healthcheck:
+            test: [
+                "CMD-SHELL",
+                "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"
+                ]
+            interval: 5s
+            retries: 3
+        networks:
+            - driver
